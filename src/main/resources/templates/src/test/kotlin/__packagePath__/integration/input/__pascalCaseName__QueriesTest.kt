@@ -7,11 +7,11 @@ import com.jayway.jsonpath.TypeRef
 import com.netflix.graphql.dgs.DgsQueryExecutor
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
-import @group@.DgsClient
-import @group@.types.@pascalCaseName@
-import @group@.types.@pascalCaseName@Sort
+import @codegenPackage@.DgsClient
 import @packageName@.integration.AbstractIntegrationTest
 import @packageName@.testdata.Test@pascalCaseName@Record
+import @codegenPackage@.types.@pascalCaseName@
+import @codegenPackage@.types.@pascalCaseName@Sort
 
 class @pascalCaseName@QueriesTest : AbstractIntegrationTest() {
 

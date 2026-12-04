@@ -13,6 +13,7 @@ tasks.withType<ArchetypeGenerateTask>().configureEach {
 
     extra["bindingProcessor"] = closureOf<MutableMap<String, Any?>> {
         val name = this["name"] as String // "my-service"
+        this["codegenPackage"] = (this["group"] as String).replace("-", "") // "ru.easy-way" -> "ru.easyway"
         this["pascalCaseName"] = name.toPascalCase() // "MyService"
         this["pascalCaseNamePlural"] = name.toPascalCase() + "s" // "MyServices"
         this["camelCaseName"] = name.toCamelCase() // "myService"

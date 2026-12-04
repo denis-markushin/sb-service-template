@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jdk-alpine AS builder
+FROM eclipse-temurin:25-jdk-alpine AS builder
 WORKDIR /application
 COPY . .
 
@@ -7,12 +7,12 @@ ENV DOCKER_HOST=${DOCKER_HOST}
 
 RUN chmod +x gradlew && ./gradlew clean build
 
-FROM eclipse-temurin:21-jre-alpine AS layers
+FROM eclipse-temurin:25-jre-alpine AS layers
 WORKDIR /application
 COPY --from=builder /application/build/libs/*.jar app.jar
 RUN java -Djarmode=tools -jar app.jar extract --layers --destination extracted
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 VOLUME /tmp
 RUN adduser -S spring-user
 USER spring-user

@@ -4,13 +4,13 @@ import com.netflix.graphql.dgs.DgsComponent
 import com.netflix.graphql.dgs.DgsData
 import com.netflix.graphql.dgs.DgsQuery
 import graphql.relay.Connection
-import org.dema.graphql.dgs.pagination.RelayPageable
-import @group@.DgsConstants
-import @group@.types.@pascalCaseName@
-import @group@.types.@pascalCaseName@Filter
-import @group@.types.@pascalCaseName@Queries
-import @group@.types.@pascalCaseName@Sort
+import org.demalab.graphql.dgs.pagination.RelayPageable
+import @codegenPackage@.DgsConstants
 import @packageName@.service.@pascalCaseName@Service
+import @codegenPackage@.types.@pascalCaseName@
+import @codegenPackage@.types.@pascalCaseName@Filter
+import @codegenPackage@.types.@pascalCaseName@Queries
+import @codegenPackage@.types.@pascalCaseName@Sort
 import java.util.UUID
 
 private val DUMMY_@screamingSnakeCaseName@_QUERIES: @pascalCaseName@Queries = @pascalCaseName@Queries()

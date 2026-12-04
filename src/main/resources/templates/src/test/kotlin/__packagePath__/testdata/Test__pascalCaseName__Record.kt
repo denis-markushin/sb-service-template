@@ -1,6 +1,6 @@
 package @packageName@.testdata
 
-import @group@.tables.records.@pascalCaseNamePlural@Record
+import @codegenPackage@.tables.records.@pascalCaseNamePlural@Record
 import java.time.LocalDateTime
 import java.util.UUID
 

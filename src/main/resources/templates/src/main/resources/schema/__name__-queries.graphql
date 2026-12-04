@@ -1,4 +1,4 @@
-type @pascalCaseName@Query {
+extend type Query {
     @camelCaseNamePlural@: @pascalCaseName@Queries
 }
 

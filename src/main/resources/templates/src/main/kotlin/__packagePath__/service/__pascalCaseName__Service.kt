@@ -2,21 +2,21 @@ package @packageName@.service
 
 import com.netflix.graphql.dgs.exceptions.DgsEntityNotFoundException
 import graphql.relay.Connection
-import org.dema.graphql.dgs.pagination.RelayPageable
-import org.dema.graphql.dgs.utils.OrderByClausesMapping
-import org.dema.graphql.dgs.utils.convert
-import org.dema.graphql.dgs.utils.getAllBy
-import org.dema.graphql.dgs.utils.map
-import org.dema.graphql.dgs.utils.toConnection
+import org.demalab.graphql.dgs.pagination.RelayPageable
+import org.demalab.graphql.dgs.utils.OrderByClausesMapping
+import org.demalab.graphql.dgs.utils.convert
+import org.demalab.graphql.dgs.utils.getAllBy
+import org.demalab.graphql.dgs.utils.map
+import org.demalab.graphql.dgs.utils.toConnection
 import org.jooq.Condition
 import org.jooq.impl.DSL.noCondition
 import org.springframework.core.convert.ConversionService
 import org.springframework.stereotype.Service
-import @group@.Tables.@screamingSnakeCaseNamePlural@
-import @group@.types.@pascalCaseName@
-import @group@.types.@pascalCaseName@Filter
-import @group@.types.@pascalCaseName@Sort
+import @codegenPackage@.Tables.@screamingSnakeCaseNamePlural@
 import @packageName@.repo.@pascalCaseName@Repo
+import @codegenPackage@.types.@pascalCaseName@
+import @codegenPackage@.types.@pascalCaseName@Filter
+import @codegenPackage@.types.@pascalCaseName@Sort
 import java.util.UUID
 
 @Service

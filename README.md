@@ -1,18 +1,33 @@
 # Service Template
 
+- [Stack](#stack)
+- [How to use](#how-to-use)
+  - [Interactive mode](#interactive-mode)
+  - [Batch Mode](#batch-mode)
+  - [Parameters](#parameters)
+
+## Stack
+
+Generated services build on JDK 25 with the `org.demalab.spring-service` plugin 2.0.0
+and take library versions from the `org.demalab:catalog:7.0.0` version catalog, aliased as `dema`.
+Release notes: [common-libs 7.0.0](https://github.com/denis-markushin/common-libs/releases/tag/v7.0.0),
+[gradle-plugins 2.0.0](https://github.com/denis-markushin/gradle-plugins/releases/tag/v2.0.0).
+
 ## How to use
 
-### Interactive mode:
-
- ```bash
- gradle cleanArch generate -i
- ```
-
-### Batch Mode:
+### Interactive mode
 
 ```bash
-gradle cleanArch generate -i -Dtarget=generated -Dgroup=ru.easyway.efko -Dname=projects -Dversion=1.0.0-SNAPSHOT
+./gradlew cleanArch generate -i
 ```
+
+### Batch Mode
+
+```bash
+./gradlew cleanArch generate -i -Dtarget=generated -Dgroup=ru.easyway.demo -Dname=projects -Dversion=1.0.0-SNAPSHOT
+```
+
+Then run `./gradlew spotlessApply` once in the generated service: import order depends on `group` and `name`.
 
 ### Parameters
 
@@ -24,7 +39,7 @@ The Following parameters will be asked if not available in system properties
 |---------|-----------------------------------------------------|--------------|
 | group   | group name in Gradle or Maven, *Mandatory*          |              |
 | name    | name in Gradle, of artifactId in Maven, *Mandatory* |              |
-| version | version in Gradle or Maven, *Mandatory*             | 1.0-SNAPSHOT |
+| version | asked by the generator but unused: the service takes its version from git tags | 1.0-SNAPSHOT |
 
 #### Won't Be Prompted
 

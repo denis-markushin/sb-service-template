@@ -1,4 +1,4 @@
-rootProject.name = settings.extra["project.name"].toString()
+rootProject.name = settings.extra["name"].toString()
 
 pluginManagement {
     repositories {
@@ -10,7 +10,11 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        maven("https://central.sonatype.com/repository/maven-snapshots/")
         mavenLocal()
+    }
+    versionCatalogs {
+        create("dema") {
+            from("org.demalab:catalog:7.0.0")
+        }
     }
 }
