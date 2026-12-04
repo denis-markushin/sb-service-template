@@ -2,9 +2,9 @@ package @packageName@.repo
 
 import org.demalab.jooq.AbstractRepository
 import org.springframework.stereotype.Component
-import @group@.Tables.@screamingSnakeCaseNamePlural@
-import @group@.tables.@pascalCaseNamePlural@
-import @group@.tables.records.@pascalCaseNamePlural@Record
+import @codegenPackage@.Tables.@screamingSnakeCaseNamePlural@
+import @codegenPackage@.tables.@pascalCaseNamePlural@
+import @codegenPackage@.tables.records.@pascalCaseNamePlural@Record
 
 @Component
 class @pascalCaseName@Repo :

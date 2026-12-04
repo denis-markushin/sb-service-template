@@ -12,11 +12,11 @@ import org.jooq.Condition
 import org.jooq.impl.DSL.noCondition
 import org.springframework.core.convert.ConversionService
 import org.springframework.stereotype.Service
-import @group@.Tables.@screamingSnakeCaseNamePlural@
+import @codegenPackage@.Tables.@screamingSnakeCaseNamePlural@
 import @packageName@.repo.@pascalCaseName@Repo
-import @group@.types.@pascalCaseName@
-import @group@.types.@pascalCaseName@Filter
-import @group@.types.@pascalCaseName@Sort
+import @codegenPackage@.types.@pascalCaseName@
+import @codegenPackage@.types.@pascalCaseName@Filter
+import @codegenPackage@.types.@pascalCaseName@Sort
 import java.util.UUID
 
 @Service

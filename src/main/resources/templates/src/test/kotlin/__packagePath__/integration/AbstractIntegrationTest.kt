@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment
 import org.springframework.test.context.ActiveProfiles
-import @group@.Tables.@screamingSnakeCaseNamePlural@
+import @codegenPackage@.Tables.@screamingSnakeCaseNamePlural@
 import java.util.UUID
 
 private val TABLES_TO_CLEANUP = listOf(@screamingSnakeCaseNamePlural@)

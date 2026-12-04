@@ -19,6 +19,14 @@ jobs:
   generated-service:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: ru.easyway.demo
+            tasks: clean build
+          - group: ru.easy-way.demo
+            tasks: spotlessApply clean build
 
     steps:
       - name: Checkout repository
@@ -35,7 +43,7 @@ jobs:
 
       - name: Generate service from template
         run: |
-          ./gradlew cleanArch generate -Dtarget=generated -Dgroup=ru.easyway.demo -Dname=order-items -Dversion=1.0.0-SNAPSHOT
+          ./gradlew cleanArch generate -Dtarget=generated -Dgroup=${{ matrix.group }} -Dname=order-items -Dversion=1.0.0-SNAPSHOT
           mv generated "$RUNNER_TEMP/service"
 
       - name: Build generated service
@@ -44,13 +52,13 @@ jobs:
           git init -q -b master
           git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm "Generated service"
-          ./gradlew clean build
+          ./gradlew ${{ matrix.tasks }}
 
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports
+          name: test-reports-${{ matrix.group }}
           path: |
             ${{ runner.temp }}/service/build/reports/
             ${{ runner.temp }}/service/build/test-results/

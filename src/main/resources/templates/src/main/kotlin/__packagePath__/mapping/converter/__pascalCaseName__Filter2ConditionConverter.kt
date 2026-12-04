@@ -5,8 +5,8 @@ import org.jooq.impl.DSL.noCondition
 import org.jooq.impl.DSL.or
 import org.springframework.core.convert.converter.Converter
 import org.springframework.stereotype.Component
-import @group@.Tables.@screamingSnakeCaseNamePlural@
-import @group@.types.@pascalCaseName@Filter
+import @codegenPackage@.Tables.@screamingSnakeCaseNamePlural@
+import @codegenPackage@.types.@pascalCaseName@Filter
 
 @Component
 class @pascalCaseName@Filter2ConditionConverter : Converter<@pascalCaseName@Filter, Condition> {

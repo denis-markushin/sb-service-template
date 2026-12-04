@@ -27,6 +27,8 @@ Release notes: [common-libs 7.0.0](https://github.com/denis-markushin/common-lib
 ./gradlew cleanArch generate -i -Dtarget=generated -Dgroup=ru.easyway.demo -Dname=projects -Dversion=1.0.0-SNAPSHOT
 ```
 
+Then run `./gradlew spotlessApply` once in the generated service: import order depends on `group` and `name`.
+
 ### Parameters
 
 #### Prompted
@@ -35,7 +37,7 @@ The Following parameters will be asked if not available in system properties
 
 | Param   | Description                                         | Default      |
 |---------|-----------------------------------------------------|--------------|
-| group   | group name in Gradle or Maven, without dashes, *Mandatory* |              |
+| group   | group name in Gradle or Maven, *Mandatory*          |              |
 | name    | name in Gradle, of artifactId in Maven, *Mandatory* |              |
 | version | asked by the generator but unused: the service takes its version from git tags | 1.0-SNAPSHOT |
 
