@@ -1,5 +1,5 @@
 [versions]
-dema-plugins = "2.0.0"
+dema-plugins = "3.0.0"
 
 [libraries]
 spring-doc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version = "3.0.3" }
