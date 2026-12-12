@@ -1,6 +1,7 @@
 # Service Template
 
 - [Stack](#stack)
+- [Migrating to Gradle Plugins 3.0.0](#migrating-to-gradle-plugins-300)
 - [How to use](#how-to-use)
   - [Interactive mode](#interactive-mode)
   - [Batch Mode](#batch-mode)
@@ -8,10 +9,19 @@
 
 ## Stack
 
-Generated services build on JDK 25 with the `org.demalab.spring-service` plugin 2.0.0
-and take library versions from the `org.demalab:catalog:7.0.0` version catalog, aliased as `dema`.
-Release notes: [common-libs 7.0.0](https://github.com/denis-markushin/common-libs/releases/tag/v7.0.0),
-[gradle-plugins 2.0.0](https://github.com/denis-markushin/gradle-plugins/releases/tag/v2.0.0).
+Generated services build on JDK 25. The version of `org.demalab.spring-service` comes from the
+[template's Gradle version catalog](src/main/resources/templates/gradle/libs.versions.toml).
+The Common Libs version comes from the `dema` catalog import in the
+[template's Gradle settings](src/main/resources/templates/settings.gradle.kts).
+
+## Migrating to Gradle Plugins 3.0.0
+
+For a service generated with Gradle Plugins 2.0.0, update `dema-plugins` in the service's
+`gradle/libs.versions.toml`. Verify that `settings.gradle.kts` lists `mavenCentral()` and any other
+dependency repositories the service uses under `dependencyResolutionManagement.repositories`.
+Gradle Plugins 3.0.0 removes the automatic `mavenCentral()` and `mavenLocal()` declarations.
+The current template already declares both repositories in its settings. See the
+[Gradle Plugins migration guide](https://github.com/denis-markushin/gradle-plugins#migrating-from-200-to-300).
 
 ## How to use
 
